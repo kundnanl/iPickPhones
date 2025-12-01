@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Phone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>Edit Phone</h2>
+
+<form method="post" th:action="@{/editPhone}" th:object="${phone}">
+    <input type="hidden" th:field="*{id}">
+
+    Brand: <input type="text" th:field="*{phone}" required><br>
+    Model Name: <input type="text" th:field="*{model}" required><br>
+    Price: <input type="number" th:field="*{price}" step="0.01" required><br>
+
+    Category:
+    <select th:field="*{category}">
+        <option value="Flagship">Flagship</option>
+        <option value="Mid-range">Mid-range</option>
+        <option value="Budget">Budget</option>
+    </select>
+
+    <br>
+    <input type="submit" value="Save Changes">
+</form>
+
+<a href="/listPhones">Cancel</a>
+</body>
+</html>
